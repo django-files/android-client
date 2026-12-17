@@ -55,9 +55,9 @@ Additional screenshots can be found on the website: https://django-files.github.
 ## Install
 
 > [!NOTE]  
-> Google Play is in Closed Testing. To join, see [this discussion](https://github.com/cssnr/zipline-android/discussions/25).
+> Google Play is in Closed Testing. To join, see [this discussion](https://github.com/django-files/android-client/discussions/113).
 
-_If you are unsure how to install, please [join the Google Play](https://github.com/cssnr/zipline-android/discussions/25) closed test._
+_If you are unsure how to install, please [join the Google Play](https://github.com/django-files/android-client/discussions/113) closed test._
 
 [![Get on GitHub](https://raw.githubusercontent.com/smashedr/repo-images/refs/heads/master/android/get80/github.png)](https://github.com/django-files/android-client/releases/latest/download/app-release.apk)
 [![Get on Obtainium](https://raw.githubusercontent.com/smashedr/repo-images/refs/heads/master/android/get80/obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/django-files/android-client)
