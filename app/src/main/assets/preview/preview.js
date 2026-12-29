@@ -28,4 +28,9 @@ function applyTheme(mediaQuery) {
 function addContent(content) {
     preEl.textContent = content
     hljs.highlightElement(preEl)
+    // if (typeof hljs !== 'undefined') {
+    //     hljs.highlightElement(preEl)
+    // } else {
+    //     console.error('highlight.js not loaded')
+    // }
 }

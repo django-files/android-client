@@ -273,12 +273,12 @@ class FilesPreviewFragment : Fragment() {
                 withContext(Dispatchers.Main) {
                     webView.apply {
                         settings.javaScriptEnabled = true
-                        loadUrl(url)
                         webViewClient = object : WebViewClient() {
                             override fun onPageFinished(view: WebView?, url: String?) {
                                 evaluateJavascript(jsString, null)
                             }
                         }
+                        loadUrl(url)
                     }
                 }
             }
