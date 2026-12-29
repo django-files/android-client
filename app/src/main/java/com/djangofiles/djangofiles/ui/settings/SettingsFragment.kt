@@ -43,6 +43,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.analytics
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -200,6 +201,14 @@ class SettingsFragment : PreferenceFragmentCompat() {
             false
         }
 
+        // Toggle Crashlytics
+        val crashlyticsEnabled = findPreference<SwitchPreferenceCompat>("crashlytics_enabled")
+        crashlyticsEnabled?.setOnPreferenceChangeListener { _, newValue ->
+            Log.d("crashlyticsEnabled", "crashlytics_enabled: $newValue")
+            ctx.toggleCrashlytics(crashlyticsEnabled, newValue)
+            false
+        }
+
         // Send Feedback
         val sendFeedback = findPreference<Preference>("send_feedback")
         sendFeedback?.setOnPreferenceClickListener {
@@ -352,26 +361,27 @@ class SettingsFragment : PreferenceFragmentCompat() {
             Firebase.analytics.setAnalyticsCollectionEnabled(true)
             switchPreference.isChecked = true
         } else {
-            val disableCount =
-                preferenceManager.sharedPreferences?.getInt("analytics_disable_count", 0) ?: 0
-            Log.d("toggleAnalytics", "disableCount: $disableCount")
-            if (disableCount >= 2) {
-                Log.d("toggleAnalytics", "DISABLE Analytics - NO DIALOG")
-                Firebase.analytics.logEvent("disable_analytics", null)
-                Firebase.analytics.setAnalyticsCollectionEnabled(false)
-                switchPreference.isChecked = false
-                return
-            }
+            Log.d("toggleAnalytics", "DISABLE Analytics")
+            Firebase.analytics.logEvent("disable_analytics", null)
+            Firebase.analytics.setAnalyticsCollectionEnabled(false)
+            switchPreference.isChecked = false
+        }
+    }
+
+    fun Context.toggleCrashlytics(switchPreference: SwitchPreferenceCompat, newValue: Any) {
+        Log.d("toggleCrashlytics", "newValue: $newValue")
+        if (newValue as Boolean) {
+            Log.d("toggleCrashlytics", "ENABLE Crashlytics")
+            FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = true
+            switchPreference.isChecked = true
+        } else {
             MaterialAlertDialogBuilder(this)
                 .setTitle("Please Reconsider")
-                .setMessage("Analytics are only used to fix bugs and make improvements.")
+                .setMessage("Reports are only sent when the app crashes. This helps fix bugs and no personal data is sent.")
                 .setPositiveButton("Disable Anyway") { _, _ ->
-                    Log.d("toggleAnalytics", "DISABLE Analytics")
-                    preferenceManager.sharedPreferences?.edit {
-                        putInt("analytics_disable_count", disableCount + 1)
-                    }
-                    Firebase.analytics.logEvent("disable_analytics", null)
-                    Firebase.analytics.setAnalyticsCollectionEnabled(false)
+                    Log.d("toggleCrashlytics", "DISABLE Crashlytics")
+                    Firebase.analytics.logEvent("disable_crashlytics", null)
+                    FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = false
                     switchPreference.isChecked = false
                 }
                 .setNegativeButton("Cancel", null)

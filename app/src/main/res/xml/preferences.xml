@@ -102,6 +102,13 @@
             android:icon="@drawable/md_monitoring_24px"
             android:defaultValue="true" />
 
+        <SwitchPreferenceCompat
+            android:key="crashlytics_enabled"
+            android:title="Enable Crashlytics"
+            android:summary="Send crash reports only"
+            android:icon="@drawable/md_bug_report_24px"
+            android:defaultValue="true" />
+
         <Preference
             android:key="send_feedback"
             android:title="Send Feedback"

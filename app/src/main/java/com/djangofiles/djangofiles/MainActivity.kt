@@ -55,6 +55,9 @@ import com.djangofiles.djangofiles.db.ServerRepository
 import com.djangofiles.djangofiles.ui.home.HomeViewModel
 import com.djangofiles.djangofiles.widget.WidgetProvider
 import com.djangofiles.djangofiles.work.enqueueWorkRequest
+import com.google.firebase.Firebase
+import com.google.firebase.analytics.analytics
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -175,6 +178,15 @@ class MainActivity : AppCompatActivity() {
         // Set Default Preferences
         PreferenceManager.setDefaultValues(this, R.xml.preferences, false)
         PreferenceManager.setDefaultValues(this, R.xml.preferences_widget, false)
+
+        // Apply Firebase collection preferences
+        val analyticsEnabled = preferences.getBoolean("analytics_enabled", true)
+        val crashlyticsEnabled = preferences.getBoolean("crashlytics_enabled", true)
+        Log.d("Main[onCreate]", "analytics_enabled: $analyticsEnabled")
+        Log.d("Main[onCreate]", "crashlytics_enabled: $crashlyticsEnabled")
+        Firebase.analytics.setAnalyticsCollectionEnabled(analyticsEnabled)
+        FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(crashlyticsEnabled)
+
         val uniqueID = preferences.getString("unique_id", null)
         Log.d("Main[onCreate]", "uniqueID: $uniqueID")
         if (uniqueID.isNullOrEmpty()) {

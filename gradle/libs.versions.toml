@@ -20,7 +20,7 @@ navigationUiKtx = "2.10.2"
 swiperefreshlayout = "1.2.0"
 workRuntimeKtx = "2.12.0"
 room = "2.8.5"
-media3 = "1.11.1"
+media3 = "1.11.2"
 
 okhttp = "5.5.1"
 retrofit = "3.0.0"
