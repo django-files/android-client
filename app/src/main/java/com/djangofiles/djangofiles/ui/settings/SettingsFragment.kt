@@ -224,6 +224,18 @@ class SettingsFragment : PreferenceFragmentCompat() {
             false
         }
 
+        // Privacy Policy
+        findPreference<Preference>("privacy_policy")?.setOnPreferenceClickListener {
+            Log.d("privacy_policy", "setOnPreferenceClickListener")
+            startActivity(
+                Intent(
+                    Intent.ACTION_VIEW,
+                    "https://github.com/django-files/android-client/blob/master/PRIVACY.md".toUri()
+                )
+            )
+            false
+        }
+
         // Open App Settings
         findPreference<Preference>("android_settings")?.setOnPreferenceClickListener {
             Log.d("android_settings", "setOnPreferenceClickListener")
